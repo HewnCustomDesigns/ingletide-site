@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /invite/
+Disallow: /circle/
 Disallow: /join/
 
 Sitemap: https://ingletide.com/sitemap.xml
