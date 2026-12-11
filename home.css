@@ -312,7 +312,7 @@ a { color: var(--present); }
   .hero h1 { font-size: clamp(34px, 9.6vw, 56px); margin-bottom: 14px; }
   .hero .lede { font-size: 17px; margin-bottom: 20px; }
   .scene { grid-template-columns: 1fr; align-items: start; }
-  .box { width: min(94vw, calc(var(--vh) * 0.5), 540px); margin-top: calc(var(--vh) * 0.03); }
+  .box { width: min(100%, calc(var(--vh) * 0.5), 540px); margin-top: calc(var(--vh) * 0.04); }
   .beat { display: block; }
   .card { position: fixed; left: 0; right: 0; bottom: 0; top: auto; width: auto; z-index: 3; max-width: none; margin: 0;
     padding: 22px max(20px, env(safe-area-inset-right, 0px)) calc(var(--vh) * 0.05 + env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px));
@@ -324,7 +324,7 @@ a { color: var(--present); }
   .close .copy { align-items: center; order: 2; }
   .close .stores, .close .testers { justify-content: center; }
   .cal-in { grid-template-columns: 1fr; grid-template-rows: auto auto; align-content: center; gap: 28px; }
-  .calbox { width: min(94vw, calc(var(--vh) * 0.5), 540px); }
+  .calbox { width: min(100%, calc(var(--vh) * 0.5), 540px); }
   .card.static { margin: 0 auto; max-width: 34rem; }
 }
 @media (max-width: 420px) {

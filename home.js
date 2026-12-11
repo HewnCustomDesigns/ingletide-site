@@ -352,8 +352,12 @@ function placeCards(cards, p, vh) {
   });
 }
 
+// One section's height. Sections are 100svh tall, which on phones is shorter than
+// innerHeight once the address bar hides, so measure a section instead of the window.
+function sectionH() { return document.querySelector('.beat').offsetHeight || innerHeight; }
+
 function render() {
-  const vh = innerHeight;
+  const vh = sectionH();
 
   // The gathering: pinned for three sections, then it scrolls away whole
   const r1 = $('story1').getBoundingClientRect();
@@ -381,7 +385,8 @@ function render() {
 // When scrolling stops between sections, ease to the nearest one so nothing rests half-faded
 let idleT = 0;
 function snapNearest() {
-  const vh = innerHeight, y = scrollY;
+  if (touching) return;                          // never pull the page from under a finger
+  const vh = sectionH(), y = scrollY;
   const top = id => $(id).getBoundingClientRect().top + y;
   const s1 = top('story1'), c = top('cal'), s2 = top('story2');
   const stops = [s1, s1 + vh, s1 + 2 * vh, c, s2, s2 + vh];
@@ -394,7 +399,7 @@ function snapNearest() {
   if (target === undefined) { target = stops[0]; stops.forEach(s => { if (Math.abs(s - y) < Math.abs(target - y)) target = s; }); }
   if (Math.abs(target - y) > 2) { snapping = true; scrollTo({ top: target, behavior: reduce ? 'auto' : 'smooth' }); }
 }
-let scrollDir = 0, lastY = scrollY, snapping = false;
+let scrollDir = 0, lastY = scrollY, snapping = false, touching = false;
 
 /* ---- The season of evenings, as a one-off animation ---- */
 let heatStarted = false, heatRaf = 0;
@@ -447,5 +452,14 @@ addEventListener('scroll', () => {
   clearTimeout(idleT);
   idleT = setTimeout(() => { if (snapping) { snapping = false; return; } snapNearest(); }, 180);
 }, { passive: true });
+addEventListener('touchstart', () => { touching = true; clearTimeout(idleT); }, { passive: true });
+function released() {
+  touching = false;
+  clearTimeout(idleT);
+  // Let a flick's momentum play out first; the scroll listener re-arms this while it moves.
+  idleT = setTimeout(() => { if (snapping) { snapping = false; return; } snapNearest(); }, 220);
+}
+addEventListener('touchend', released, { passive: true });
+addEventListener('touchcancel', released, { passive: true });
 addEventListener('resize', schedule);
 render();
